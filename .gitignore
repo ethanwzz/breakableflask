@@ -1,2 +1,10 @@
-# Dont upload temporary Markdown writeups 
-.writeup.md
+.git
+.github
+__pycache__
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+.venv
+venv

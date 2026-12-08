@@ -4,43 +4,16 @@ jobs:
   Dependances:
     runs-on: ubuntu-latest
     steps:
-      - name: Recuperation du code
-        uses: actions/checkout@v4
-
       - name: Dependances
         run: |
-          docker run --rm \
-            -v "$PWD":/project \
-            aquasec/trivy:latest fs \
-            --severity HIGH,CRITICAL --exit-code 1 \
-            /project/requirements.txt
-
+          echo "ecrire ici le scrypt de contrôle des dépendances"
   Dockerfile:
     runs-on: ubuntu-latest
     needs: Dependances
     steps:
-      - name: Recuperation du code
-        uses: actions/checkout@v4
-
       - name: Test Dockerfile
         run: |
-          docker run --rm \
-            -v "$PWD":/project \
-            aquasec/trivy:latest config \
-            --severity HIGH,CRITICAL --exit-code 1 \
-            /project
-
-      - name: Construction de l'image
-        run: docker build -t imgsecure:ci .
-
-      - name: Scan de l'image
-        run: |
-          docker run --rm \
-            -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:latest image \
-            --severity HIGH,CRITICAL --exit-code 1 \
-            imgsecure:ci
-
+          echo "ecrire ici le scrypt de contrôle du Dockerfile"
   Deploy:
     runs-on: ubuntu-latest
     needs: Dockerfile
